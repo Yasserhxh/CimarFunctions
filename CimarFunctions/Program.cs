@@ -1,5 +1,6 @@
 using CimarFunctions.Services.Alerts;
 using CimarFunctions.Services.Email;
+using CimarFunctions.Services.PlantBl;
 using CimarFunctions.Services.Sync;
 using Microsoft.Azure.Functions.Worker.Builder;
 using Microsoft.Extensions.Configuration;
@@ -35,6 +36,10 @@ builder.Services.AddScoped<IUnconfirmedOrderCancelService, UnconfirmedOrderCance
 // F5 — sync client-order status to "Livrée" from the Ecare expedition flow
 builder.Services.AddScoped<IOrderDeliveredSyncRepository, OrderDeliveredSyncRepository>();
 builder.Services.AddScoped<IOrderDeliveredSyncService, OrderDeliveredSyncService>();
+// Sites CimarFlow (7 usines) : rapprochement des BL SAP des commandes livrées sans numéro de BL (lecture SAP seule, cf. PlantBlSyncService).
+builder.Services.AddScoped<IPlantBlSyncRepository, PlantBlSyncRepository>();
+builder.Services.AddScoped<IPlantBlSyncService, PlantBlSyncService>();
+
 builder.Services.AddHttpClient<IClientLivraisonApi, ClientLivraisonApi>(client =>
 {
     var baseUrl = builder.Configuration["ExternalApis:ClientLivraison:BaseUrl"]

@@ -23,6 +23,7 @@
     <Compile Include="..\CimarFunctions\Services\Sync\PendingLegendSyncPolicy.cs" Link="Policies\PendingLegendSyncPolicy.cs" />
     <Compile Include="..\CimarFunctions\Services\Alerts\OverstayAlertRules.cs" Link="Policies\OverstayAlertRules.cs" />
     <Compile Include="..\CimarFunctions\Services\Alerts\OverstayAlertSettings.cs" Link="Policies\OverstayAlertSettings.cs" />
+    <Compile Include="..\CimarFunctions\Services\PlantBl\PlantBlSyncPolicy.cs" Link="Policies\PlantBlSyncPolicy.cs" />
   </ItemGroup>
 
 </Project>
