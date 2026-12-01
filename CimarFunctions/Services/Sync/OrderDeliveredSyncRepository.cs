@@ -1,4 +1,4 @@
-using CimarFunctions.Models;
+﻿using CimarFunctions.Models;
 using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
@@ -53,7 +53,7 @@ public sealed class OrderDeliveredSyncRepository : IOrderDeliveredSyncRepository
             FROM [dbo].[Ecare_Order_Legend]
             WHERE ISNULL([BonDeLivraison], '') <> ''
               AND ISNULL([AnnulationCommercial], 0) <> 1
-              AND TRY_CONVERT(BIGINT, [CodeSapCommande]) IN @Docs;
+              AND [CodeSapCommande] IN @Docs;
             """;
 
         await using var connection = new SqlConnection(_connectionString);
@@ -61,7 +61,7 @@ public sealed class OrderDeliveredSyncRepository : IOrderDeliveredSyncRepository
         var rows = await connection.QueryAsync<string>(
             new CommandDefinition(
                 sql,
-                new { Docs = candidateDocNumbers },
+                new { Docs = OrderDeliveredSyncPolicy.SalesDocumentKeys(candidateDocNumbers).Select(k => new DbString { Value = k, IsAnsi = false, IsFixedLength = false, Length = 40 }) },
                 cancellationToken: cancellationToken));
 
         return rows.ToList();

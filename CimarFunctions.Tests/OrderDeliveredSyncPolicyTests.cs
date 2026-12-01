@@ -1,4 +1,4 @@
-using CimarFunctions.Services.Sync;
+﻿using CimarFunctions.Services.Sync;
 using Xunit;
 
 namespace CimarFunctions.Tests;
@@ -68,5 +68,21 @@ public class OrderDeliveredSyncPolicyTests
     {
         Assert.NotEqual(OrderDeliveredSyncPolicy.NormalizeSapDoc("118006946"),
                         OrderDeliveredSyncPolicy.NormalizeSapDoc("118006947"));
+    }
+
+    // ---- SalesDocumentKeys : clés texte pour un IN indexable (01/12/2026) ----
+
+    [Fact]
+    public void SalesDocumentKeys_PadsTo10DigitsAndKeepsThePlainForm()
+    {
+        var keys = OrderDeliveredSyncPolicy.SalesDocumentKeys(new long[] { 118186990, 118186990, 42 });
+
+        Assert.Equal(new[] { "0118186990", "118186990", "0000000042", "42" }, keys);
+    }
+
+    [Fact]
+    public void SalesDocumentKeys_Empty_ReturnsEmpty()
+    {
+        Assert.Empty(OrderDeliveredSyncPolicy.SalesDocumentKeys(Array.Empty<long>()));
     }
 }
