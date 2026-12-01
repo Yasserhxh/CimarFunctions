@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -24,6 +24,7 @@
     <Compile Include="..\CimarFunctions\Services\Alerts\OverstayAlertRules.cs" Link="Policies\OverstayAlertRules.cs" />
     <Compile Include="..\CimarFunctions\Services\Alerts\OverstayAlertSettings.cs" Link="Policies\OverstayAlertSettings.cs" />
     <Compile Include="..\CimarFunctions\Services\PlantBl\PlantBlSyncPolicy.cs" Link="Policies\PlantBlSyncPolicy.cs" />
+    <Compile Include="..\CimarFunctions\Services\Dashboard\DashboardOverviewQuery.cs" Link="Policies\DashboardOverviewQuery.cs" />
   </ItemGroup>
 
 </Project>
